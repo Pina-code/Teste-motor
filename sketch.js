@@ -30,13 +30,14 @@ const imageUrls = [
 
 let loadedImages = [];
 const intervalMs = 5000;
+let canvas;
 
 function preload() {
   loadedImages = imageUrls.map((url) => loadImage(url));
 }
 
 function setup() {
-  createCanvas(windowWidth, windowHeight);
+  canvas = createCanvas(windowWidth, windowHeight);
   colorMode(RGB, 255, 255, 255, 255);
   noLoop();
 
@@ -50,7 +51,7 @@ function windowResized() {
 
 function spawnFragments() {
   clear();
-  background(0);
+  background(255);
 
   const fragmentCount = floor(random(1, 5));
 
@@ -84,4 +85,6 @@ function spawnFragments() {
     image(fragment, destX, destY, cropWidth, cropHeight);
     pop();
   }
+
+  saveCanvas(canvas, `collage_${Date.now()}`, "jpg");
 }
